@@ -10,6 +10,8 @@ public class CarModelDTO implements Serializable {
     private Long id;
     private String model;
 
+    private String fabricationYear;
+
     private String color;
 
     public CarModelDTO() {
@@ -17,7 +19,16 @@ public class CarModelDTO implements Serializable {
 
     public CarModelDTO(String model, String fabricationYear, String color) {
         this.model = model;
+        this.fabricationYear = fabricationYear;
         this.color = color;
+    }
+
+    public String getFabricationYear() {
+        return fabricationYear;
+    }
+
+    public void setFabricationYear(String fabricationYear) {
+        this.fabricationYear = fabricationYear;
     }
 
     public Long getId() {

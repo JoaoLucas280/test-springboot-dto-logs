@@ -3,6 +3,7 @@ package com.JoaoLucas.spring_boot_application.dto_joaolucas.controller;
 import com.JoaoLucas.spring_boot_application.dto_joaolucas.datadto.CarModelDTO;
 import com.JoaoLucas.spring_boot_application.dto_joaolucas.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,11 +28,12 @@ public class CarController {
         return service.create(carModel);
     }
     @PutMapping("/{id}")
-    public CarModelDTO update(@RequestBody CarModelDTO carModel) {
+    public CarModelDTO update(@PathVariable Long id, @RequestBody CarModelDTO carModel) {
+        carModel.setId(id);
         return service.update(carModel);
     }
     @DeleteMapping("/{id}")
-    public void delete(@RequestBody Long id) {
+    public void delete(@PathVariable Long id) {
         service.delete(id);
     }
 

@@ -27,20 +27,23 @@ public class CarService {
     }
 
     public CarModelDTO findById(Long id) {
-        logger.info("Finding Car with id: ", id);
+        logger.info("Finding Car with id: {}", id);
         var entity = carRepository.findById(id).orElseThrow
                 (() -> new IllegalArgumentException("Car not found with id: " + id));
         return ObjectMapper.map(entity, CarModelDTO.class);
     }
 
     public CarModelDTO create(CarModelDTO car) {
-        logger.info("Creating new car with id: ", car.getId());
+        logger.info("Creating new car with id: {}", car.getId());
         var entity = ObjectMapper.map(car, CarModel.class);
-        return ObjectMapper.map(entity, CarModelDTO.class);
+        var saved = carRepository.save(entity);
+        var dto = ObjectMapper.map(saved, CarModelDTO.class);
+        dto.setId(saved.getId());
+        return dto;
     }
 
     public CarModelDTO update(CarModelDTO car) {
-        logger.info("Updating car with id: ", car.getId());
+        logger.info("Updating car with id: {}", car.getId());
         CarModel entity = carRepository.findById(car.getId()).orElseThrow
                 (() -> new IllegalArgumentException("Car not found with id: " + car.getId()));
         entity.setModel(car.getModel());
@@ -49,7 +52,7 @@ public class CarService {
     }
 
     public void delete(Long id) {
-        logger.info("Deleting car with id: ", id);
+        logger.info("Deleting car with id: {}", id);
         CarModel entity = carRepository.findById(id).orElseThrow
                 (() -> new IllegalArgumentException("Car not found with id: " + id));
         carRepository.delete(entity);
